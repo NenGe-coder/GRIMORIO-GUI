@@ -1,0 +1,109 @@
+{
+  "irSchemaVersion": "1.0.0",
+  "sourceMetadata": {
+    "irId": "fixture-ir-valid-001",
+    "createdAt": "2026-12-01T23:00:00Z",
+    "inputOrigin": "json-import",
+    "completeness": "partial",
+    "secretsRedactedCount": 1,
+    "targetProfile": {
+      "vendor": "cisco",
+      "osFamily": "ios",
+      "osVersion": "15.x",
+      "hardwareFamily": null,
+      "licenseTier": null
+    }
+  },
+  "applicabilityByDomain": {
+    "managementAccess": "applicable",
+    "localAuthAndAaa": "applicable",
+    "loggingAndNtp": "undetermined"
+  },
+  "domainCompleteness": {
+    "managementAccess": "complete",
+    "localAuthAndAaa": "partial",
+    "loggingAndNtp": "partial"
+  },
+  "sections": {
+    "managementAccess": {
+      "sshVersion": {
+        "kind": "tracked-value",
+        "knowledgeState": "present",
+        "value": 2,
+        "redaction": {
+          "isRedacted": false,
+          "reason": null
+        },
+        "nonSensitiveMetadata": null,
+        "provenance": {
+          "sourceType": "cli-line",
+          "sourceRef": "L10",
+          "redactedSnippet": "ip ssh version 2",
+          "parserRuleId": "fixture-rule-ssh",
+          "negationObserved": false
+        }
+      },
+      "httpServerEnabled": {
+        "kind": "tracked-value",
+        "knowledgeState": "null",
+        "value": null,
+        "redaction": {
+          "isRedacted": false,
+          "reason": null
+        },
+        "nonSensitiveMetadata": null,
+        "provenance": {
+          "sourceType": "cli-line",
+          "sourceRef": "L11",
+          "redactedSnippet": "no ip http server",
+          "parserRuleId": "fixture-rule-http",
+          "negationObserved": true
+        }
+      }
+    },
+    "localAuthAndAaa": {
+      "enableCredential": {
+        "kind": "tracked-value",
+        "knowledgeState": "present",
+        "value": null,
+        "redaction": {
+          "isRedacted": true,
+          "reason": "secret-detected"
+        },
+        "nonSensitiveMetadata": {
+          "declaredType": "secret"
+        },
+        "provenance": {
+          "sourceType": "cli-line",
+          "sourceRef": "L4",
+          "redactedSnippet": "enable secret [REDACTED]",
+          "parserRuleId": "fixture-rule-enable",
+          "negationObserved": false
+        }
+      },
+      "aaaNewModel": {
+        "kind": "tracked-value",
+        "knowledgeState": "unknown",
+        "value": null,
+        "redaction": {
+          "isRedacted": false,
+          "reason": null
+        },
+        "nonSensitiveMetadata": null,
+        "provenance": {
+          "sourceType": "json-import",
+          "sourceRef": "omitted-in-partial-fixture",
+          "redactedSnippet": null,
+          "parserRuleId": null,
+          "negationObserved": false
+        }
+      }
+    }
+  },
+  "unrecognizedLines": [
+    {
+      "lineNumber": 25,
+      "redactedText": "! dominio no implementado en fase actual"
+    }
+  ]
+}

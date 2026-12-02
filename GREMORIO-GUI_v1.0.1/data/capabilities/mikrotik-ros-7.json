@@ -1,0 +1,415 @@
+{
+  "matrixSchemaVersion": "1.2.0",
+  "vendor": "mikrotik",
+  "osFamily": "routeros",
+  "targetVersionScope": "7.x (con granularidad por subversión, menú y switch chip concreto)",
+  "profileStatus": "provisional",
+  "notes": "Revisión final de Etapa 1 (Fase 3). Separa valor predeterminado IPv4 documentado (0.0.0.0/0) del comportamiento IPv6 (unknown sin evidencia oficial unívoca de default), asocia Hardware Offload al switch chip concreto (Marvell Prestera, 88E6393X, 88E6191X, 88E6190, EN7523, MT7621, MT7531, RTL8367) diferenciando soporte funcional por software de aceleración HW y configuración heredada, y evita generalizar cambios de 7.16/7.20 a todo 7.x. Sin campo de autorización previa de generación.",
+  "capabilities": [
+    {
+      "capabilityId": "mgmt.ssh.strong_crypto",
+      "domain": "managementAccess",
+      "featureName": "Endurecimiento criptográfico SSH (strong-crypto)",
+      "introducedIn": "heredado en RouterOS v7 (con cambios de algoritmos/firmas dependientes de subversión)",
+      "documentedVersionScope": "RouterOS v7 (sin equivalencia uniforme entre todas las subversiones 7.x)",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x (subversiones específicas como 7.16 o 7.20 deben validarse por separado)",
+      "hardwareFamily": "dispositivos soportados por RouterOS v7",
+      "releaseConstraints": [
+        "El valor por defecto de 'strong-crypto' es 'no'.",
+        "La aceptación o deshabilitación de firmas legacy específicas (como ssh-rsa) varía según la subversión menor de RouterOS 7.x y no debe generalizarse a todo 7.x sin evidencia por release."
+      ],
+      "cryptoPackageRequirements": [
+        "Incluido en el paquete base de RouterOS v7; al activar strong-crypto=yes exige cifrado 192/256-bit (deshabilita 128-bit y null), SHA-256 (deshabilita MD5/SHA-1) y DH 2048-bit (deshabilita 1024-bit)."
+      ],
+      "compatibility": "compatible en RouterOS v7 con detalles de firmas sujetos a subversión menor",
+      "documentedSyntax": [
+        "/ip/ssh set strong-crypto=yes",
+        "/ip/ssh set strong-crypto=no"
+      ],
+      "commandMenu": "/ip/ssh",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/3284999/SSH",
+          "documentTitle": "RouterOS Documentation - SSH",
+          "sectionOrCommand": "/ip/ssh (strong-crypto)",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "mgmt.ip_services",
+      "domain": "managementAccess",
+      "featureName": "Control de servicios administrativos IP",
+      "introducedIn": "RouterOS v7 (REST API sobre www/www-ssl desde v7.1+)",
+      "documentedVersionScope": "RouterOS v7",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x",
+      "hardwareFamily": "dispositivos soportados por RouterOS v7",
+      "releaseConstraints": [
+        "No se pueden añadir ni eliminar servicios integrados en /ip/service (ssh, telnet, www, www-ssl, api, api-ssl, winbox), solo modificar o deshabilitar.",
+        "La propiedad 'address' (o 'available-from') restringe el acceso por prefijos IP."
+      ],
+      "cryptoPackageRequirements": [
+        "Servicios TLS (www-ssl, api-ssl) requieren certificado configurado en /certificate."
+      ],
+      "compatibility": "compatible en RouterOS v7",
+      "documentedSyntax": [
+        "/ip/service set <service-name> disabled=yes|no [port=<1-65535>] [address=<prefixes>]"
+      ],
+      "commandMenu": "/ip/service",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/3283334/Services",
+          "documentTitle": "RouterOS Documentation - Services",
+          "sectionOrCommand": "/ip/service",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "auth.local_users_and_groups",
+      "domain": "localAuthAndAaa",
+      "featureName": "Gestión de usuarios locales y restricciones de origen",
+      "introducedIn": "RouterOS v7",
+      "documentedVersionScope": "RouterOS v7",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x",
+      "hardwareFamily": "dispositivos soportados por RouterOS v7",
+      "releaseConstraints": [
+        "Evaluación local-first antes de consultar RADIUS.",
+        "El grupo asignado debe existir en /user/group.",
+        "Generación bloqueada si la contraseña en IR está redactada o es unknown."
+      ],
+      "cryptoPackageRequirements": [
+        "Incluido en RouterOS base."
+      ],
+      "compatibility": "compatible en RouterOS v7",
+      "documentedSyntax": [
+        "/user add name=<username> group=<group-name> password=<password> [address=<ip/prefix>]",
+        "/user set <username> address=<ip/prefix>",
+        "/user expire-password <username>"
+      ],
+      "commandMenu": "/user",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/3280144/User",
+          "documentTitle": "RouterOS Documentation - User",
+          "sectionOrCommand": "/user y /user/group",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "auth.management_aaa",
+      "domain": "localAuthAndAaa",
+      "featureName": "Autenticación y accounting AAA para login administrativo",
+      "introducedIn": "RouterOS v7",
+      "documentedVersionScope": "RouterOS v7",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x",
+      "hardwareFamily": "dispositivos soportados por RouterOS v7",
+      "releaseConstraints": [
+        "Con use-radius=yes requiere servidor en /radius con service=login.",
+        "exclude-groups impide asignar grupos excluidos mediante Mikrotik-Group.",
+        "Prioridad local-first para usuarios locales existentes."
+      ],
+      "cryptoPackageRequirements": [
+        "Incluido en RouterOS base."
+      ],
+      "compatibility": "compatible en RouterOS v7",
+      "documentedSyntax": [
+        "/user/aaa set use-radius=yes|no accounting=yes|no interim-update=<time> default-group=<group> exclude-groups=<groups>"
+      ],
+      "commandMenu": "/user/aaa",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/7929772/User+Management+AAA+Groups+and+RADIUS",
+          "documentTitle": "RouterOS Documentation - User Management: AAA, Groups, and RADIUS",
+          "sectionOrCommand": "/user/aaa",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "logging.rules_and_remote_actions",
+      "domain": "loggingAndNtp",
+      "featureName": "Reglas de logging por tópicos y acciones remotas",
+      "introducedIn": "RouterOS v7",
+      "documentedVersionScope": "RouterOS v7",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x",
+      "hardwareFamily": "dispositivos soportados por RouterOS v7",
+      "releaseConstraints": [
+        "Arquitectura desacoplada entre reglas (/system/logging) y destinos (/system/logging/action).",
+        "Permite exclusión de tópicos con prefijo '!'."
+      ],
+      "cryptoPackageRequirements": [
+        "Incluido en RouterOS base."
+      ],
+      "compatibility": "compatible en RouterOS v7",
+      "documentedSyntax": [
+        "/system/logging/action set remote remote=<ip-address>",
+        "/system/logging add topics=<topic-list> action=<action-name>"
+      ],
+      "commandMenu": "/system/logging y /system/logging/action",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/3211289/Log",
+          "documentTitle": "RouterOS Documentation - Log",
+          "sectionOrCommand": "/system/logging y /system/logging/action",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "time.ntp_client",
+      "domain": "loggingAndNtp",
+      "featureName": "Cliente NTP unificado de RouterOS v7",
+      "introducedIn": "RouterOS 7.0",
+      "documentedVersionScope": "RouterOS v7 (sintaxis unificada distinta de RouterOS v6)",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x (incompatible con sintaxis RouterOS v6)",
+      "hardwareFamily": "dispositivos soportados por RouterOS v7",
+      "releaseConstraints": [
+        "Sintaxis unificada en /system/ntp/client introducida en RouterOS 7.0 (no trasladable a v6).",
+        "FQDN en 'servers' requiere DNS operativo en /ip/dns."
+      ],
+      "cryptoPackageRequirements": [
+        "Incluido en RouterOS v7 base."
+      ],
+      "compatibility": "compatible en RouterOS 7.x; incompatible con v6",
+      "documentedSyntax": [
+        "/system/ntp/client set enabled=yes|no mode=unicast|broadcast|multicast|manycast servers=<addresses> [vrf=<vrf-name>]"
+      ],
+      "commandMenu": "/system/ntp/client",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/95682613/NTP",
+          "documentTitle": "RouterOS Documentation - NTP",
+          "sectionOrCommand": "/system/ntp/client",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "snmp.service_and_v3_communities",
+      "domain": "snmp",
+      "featureName": "Servicio SNMP y comunidades v1/v2c/v3",
+      "introducedIn": "RouterOS v7 (SHA256/SHA384/SHA512 en v7)",
+      "documentedVersionScope": "RouterOS v7",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x",
+      "hardwareFamily": "dispositivos soportados por RouterOS v7",
+      "addressPropertySemantics": {
+        "documentedIpv4Default": "0.0.0.0/0",
+        "ipv6Compatibility": "el parámetro 'addresses' acepta prefijos IPv4 e IPv6",
+        "documentedIpv6Default": "unknown",
+        "nonDocumentedObservationsNote": "En salidas de consola específicas de RouterOS v7 ('print detail' sobre la comunidad 'public') se ha observado 'addresses=::/0', pero la tabla de documentación oficial de /snmp community documenta '0.0.0.0/0' como predeterminado IPv4 sin una especificación oficial unívoca del valor predeterminado IPv6 para todas las subversiones."
+      },
+      "releaseConstraints": [
+        "Valor predeterminado IPv4 documentado oficialmente en /snmp community: '0.0.0.0/0' (la comunidad 'public' inicia con read-access=yes y security=none).",
+        "Comportamiento predeterminado IPv6 de 'addresses': marcado como 'unknown' hasta contar con confirmación documental inequívoca.",
+        "Peticiones desde orígenes no permitidos en 'addresses' se descartan silenciosamente sin respuesta.",
+        "Las contraseñas SNMPv3 ('authentication-password' y 'encryption-password') requieren mínimo 8 caracteres.",
+        "Protocolos de autenticación documentados: MD5, SHA1, SHA256, SHA384, SHA512.",
+        "Protocolos de cifrado documentados: DES, AES (AES-128 según RFC 3826).",
+        "Generación bloqueada si contraseñas o nombres de comunidad sensibles están redactados o son unknown."
+      ],
+      "cryptoPackageRequirements": [
+        "Incluido en RouterOS base."
+      ],
+      "compatibility": "compatible en RouterOS v7",
+      "documentedSyntax": [
+        "/snmp set enabled=yes|no [contact=<string>]",
+        "/snmp/community add name=<name> security=none|authorized|private [authentication-protocol=MD5|SHA1|SHA256|SHA384|SHA512] [authentication-password=<pass_min8>] [encryption-protocol=DES|AES] [encryption-password=<pass_min8>] [read-access=yes|no] [write-access=yes|no] [addresses=<prefix>]"
+      ],
+      "commandMenu": "/snmp y /snmp/community",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/133038165/SNMP",
+          "documentTitle": "RouterOS Documentation - SNMP",
+          "sectionOrCommand": "/snmp y /snmp/community",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        },
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/display/ROS/SNMP",
+          "documentTitle": "RouterOS Documentation - SNMP (canonical display path)",
+          "sectionOrCommand": "/snmp community (default 0.0.0.0/0, auth/enc protocols, min password length 8)",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "interfaces.bridge_vlan_filtering",
+      "domain": "interfacesAndSegmentation",
+      "featureName": "Soporte funcional en software de Bridge VLAN Filtering e interfaces VLAN 802.1Q",
+      "introducedIn": "disponible en todo RouterOS v7 (reglas switch-CPU dinámicas documentadas en v7.16+)",
+      "documentedVersionScope": "RouterOS v7 (con nota específica de v7.16+ sin generalizar a todo 7.x)",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x (comportamiento dinámico de interfaces VLAN en bridge documentado en v7.16+; no extrapolar a 7.0-7.15)",
+      "hardwareFamily": "todos los dispositivos RouterOS v7 (incluyendo CRS1xx/CRS2xx y chips Atheros ejecutados por CPU)",
+      "releaseConstraints": [
+        "Soporte funcional lógico por software en CPU disponible en RouterOS v7, incluso en modelos CRS1xx/CRS2xx y dispositivos con chips Atheros heredados (sin Hardware Offload simultáneo en dichos chips).",
+        "Activar 'vlan-filtering=yes' antes de configurar /interface/bridge/port y /interface/bridge/vlan puede cortar el acceso administrativo.",
+        "Nota de subversión: a partir de RouterOS v7.16+, definir /interface/vlan sobre un bridge con vlan-filtering=yes gestiona dinámicamente reglas switch-CPU; este comportamiento no debe generalizarse a subversiones anteriores (7.0-7.15) sin validación."
+      ],
+      "cryptoPackageRequirements": [
+        "Ninguna."
+      ],
+      "compatibility": "soporte funcional en software en RouterOS v7 (CPU cuando no aplica HW Offload)",
+      "documentedSyntax": [
+        "/interface/bridge add name=<bridge-name> protocol-mode=rstp vlan-filtering=no|yes",
+        "/interface/bridge/port add bridge=<bridge-name> interface=<port>",
+        "/interface/bridge/vlan add bridge=<bridge-name> tagged=<ports> untagged=<ports> vlan-ids=<1-4094>",
+        "/interface/vlan add name=<vlan-if> interface=<bridge-name> vlan-id=<1-4094>"
+      ],
+      "commandMenu": "/interface/bridge, /interface/bridge/port, /interface/bridge/vlan e /interface/vlan",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/3281041/Bridging+and+Switching",
+          "documentTitle": "RouterOS Documentation - Bridging and Switching",
+          "sectionOrCommand": "Bridge VLAN Filtering",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        },
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/display/ROS/Bridge#Bridge-BridgeVLANTable",
+          "documentTitle": "RouterOS Documentation - Bridge VLAN Table",
+          "sectionOrCommand": "Bridge VLAN Table",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "interfaces.bridge_vlan_hardware_offload",
+      "domain": "interfacesAndSegmentation",
+      "featureName": "Hardware Offload simultáneo con Bridge VLAN Filtering (por switch chip)",
+      "introducedIn": "RouterOS v7 (según switch chip concreto)",
+      "documentedVersionScope": "RouterOS v7 (dependiente del switch chip del modelo; notas específicas desde v7.16+ no generalizables a todo 7.x)",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x (evaluación obligatoria por switch chip y subversión)",
+      "hardwareFamily": "asociado estrictamente al switch chip del equipo (no asumir por familia comercial sin confirmar el chip del modelo)",
+      "chipCompatibility": {
+        "offloadWithBridgeVlanFilteringSupported": [
+          "Marvell Prestera (presente en determinados modelos CRS3xx/CRS4xx/CRS5xx según hoja de producto)",
+          "88E6393X",
+          "88E6191X",
+          "88E6190",
+          "EN7523",
+          "MT7621",
+          "MT7531",
+          "RTL8367"
+        ],
+        "offloadWithoutSimultaneousBridgeVlanFiltering": [
+          "Chips empleados en series CRS1xx/CRS2xx y chips Atheros heredados: soportan VLAN filtering por software en CPU, pero para conmutación VLAN por hardware requieren configuración heredada en /interface/ethernet/switch (no usar simultáneamente con bridge vlan-filtering=yes esperando HW offload)."
+        ]
+      },
+      "releaseConstraints": [
+        "No asignar Hardware Offload por familia comercial sin identificar el switch chip concreto del modelo.",
+        "Chips 88E6393X, 88E6191X, 88E6190 y EN7523 soportan Bridge VLAN Filtering + HW Offload (flag 'H' en /interface/bridge/port print) y usan 'egress-rate'/'ingress-rate' en /interface/ethernet/switch/port.",
+        "En 88E6393X, 88E6191X y 88E6190, el bonding con Hardware Offload soporta 802.3ad/balance-xor/active-backup pero está limitado a hashing de transmisión Layer 2.",
+        "Chips sin soporte simultáneo (ej. CRS1xx/CRS2xx y Atheros heredados) conservan soporte VLAN por software en CPU y requieren menú heredado /interface/ethernet/switch para aceleración en chip.",
+        "Capacidades avanzadas como QinQ o variaciones de IGMP/DHCP snooping tienen restricciones por chip y permanecen en 'unknown' hasta validación por chip concreto."
+      ],
+      "cryptoPackageRequirements": [
+        "Ninguna."
+      ],
+      "compatibility": "estrictamente dependiente del switch chip concreto del dispositivo",
+      "documentedSyntax": [
+        "/interface/bridge/port add bridge=<bridge-name> interface=<port> hw=yes",
+        "/interface/bridge/port print (verificar flag H de HW-active)",
+        "/interface/ethernet/switch (configuración heredada en chips sin offload simultáneo con bridge vlan-filtering)"
+      ],
+      "commandMenu": "/interface/bridge/port y /interface/ethernet/switch",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/7798788/Bridging+and+Switching#BridgingandSwitching-BridgeHardwareOffloading",
+          "documentTitle": "RouterOS Documentation - Bridge Hardware Offloading",
+          "sectionOrCommand": "Bridge Hardware Offloading",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        },
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/display/ROS/Switch+Chip+Features",
+          "documentTitle": "RouterOS Documentation - Switch Chip Features",
+          "sectionOrCommand": "Switch Chip Features (88E6393X, 88E6191X, 88E6190, EN7523, MT7621, MT7531, RTL8367, Prestera, legacy)",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "filtering.ip_firewall_filter",
+      "domain": "l3Filtering",
+      "featureName": "Reglas de firewall stateful Layer 3",
+      "introducedIn": "RouterOS v7",
+      "documentedVersionScope": "RouterOS v7",
+      "validatedVersion": null,
+      "osVersionConstraint": "7.x",
+      "hardwareFamily": "dispositivos soportados por RouterOS v7",
+      "releaseConstraints": [
+        "Cadena 'input' controla tráfico hacia el propio router; 'forward' controla tráfico en tránsito; evaluación secuencial."
+      ],
+      "cryptoPackageRequirements": [
+        "Incluido en RouterOS base."
+      ],
+      "compatibility": "compatible en RouterOS v7",
+      "documentedSyntax": [
+        "/ip/firewall/filter add chain=<input|forward|output> action=<accept|drop|reject|...> [in-interface=<if>] [out-interface=<if>] [comment=<text>]"
+      ],
+      "commandMenu": "/ip/firewall/filter",
+      "docReferences": [
+        {
+          "publisher": "MikroTik",
+          "officialUrl": "https://help.mikrotik.com/docs/spaces/ROS/pages/250708066/Firewall",
+          "documentTitle": "RouterOS Documentation - Firewall",
+          "sectionOrCommand": "/ip/firewall/filter",
+          "applicableVersion": "RouterOS v7",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    }
+  ]
+}
