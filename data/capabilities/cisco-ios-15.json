@@ -1,0 +1,455 @@
+{
+  "matrixSchemaVersion": "1.2.0",
+  "vendor": "cisco",
+  "osFamily": "ios",
+  "targetVersionScope": "15.x (con granularidad por tren y release; sin equivalencia global)",
+  "profileStatus": "provisional",
+  "notes": "Revisión final de Etapa 1 (Fase 3). Distingue introducedIn, documentedVersionScope, releaseConstraints, cryptoPackageRequirements y validatedVersion (null en todas hasta Etapa 2/3). Ninguna capacidad se marca como 'verificado' y no incluye campo de autorización previa de generación.",
+  "capabilities": [
+    {
+      "capabilityId": "mgmt.ssh.version_enforcement",
+      "domain": "managementAccess",
+      "featureName": "Restricción de protocolo SSH a versión 2",
+      "introducedIn": "anterior o transversal en 15.x (sujeto a tren 15M&T)",
+      "documentedVersionScope": "Cisco IOS 15M&T",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x (15M&T)",
+      "hardwareFamily": "plataformas Cisco IOS 15.x con imagen criptográfica",
+      "releaseConstraints": [
+        "El comportamiento exacto y el modo compatibilidad por defecto (1.99) pueden variar entre subreleases 15.x."
+      ],
+      "cryptoPackageRequirements": [
+        "Requiere imagen Cisco IOS con paquete criptográfico (-k9).",
+        "Requiere 'ip domain-name' y par de claves RSA ('crypto key generate rsa')."
+      ],
+      "compatibility": "compatible en IOS 15.x únicamente con paquete -k9 y claves RSA",
+      "documentedSyntax": [
+        "ip domain-name <domain>",
+        "crypto key generate rsa modulus <bits>",
+        "ip ssh version 2",
+        "no ip ssh version"
+      ],
+      "commandMode": "global (config#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/s1/sec-s1-cr-book/sec-s1-cr-i3.html",
+          "documentTitle": "Cisco IOS Security Command Reference: Commands I to L",
+          "sectionOrCommand": "ip ssh version",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        },
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/support/docs/security-vpn/secure-shell-ssh/4145-ssh-00.html",
+          "documentTitle": "Configure Secure Shell on Routers and Switches Running Cisco IOS",
+          "sectionOrCommand": "SSH configuration and prerequisites",
+          "applicableVersion": "Cisco IOS",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "mgmt.vty.transport_input",
+      "domain": "managementAccess",
+      "featureName": "Control de protocolos de entrada en líneas VTY",
+      "introducedIn": "transversal en IOS 15.x",
+      "documentedVersionScope": "Cisco IOS 15M&T",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x (15M&T)",
+      "hardwareFamily": "routers y switches IOS 15.x (cantidad de líneas VTY dependiente del modelo)",
+      "releaseConstraints": [
+        "El número de líneas VTY disponibles (ej. 0 4 vs 0 15) depende de la plataforma y release."
+      ],
+      "cryptoPackageRequirements": [
+        "Protocolos 'telnet', 'none' o 'all' no requieren -k9; permitir 'ssh' exige paquete criptográfico (-k9) y servidor SSH activo."
+      ],
+      "compatibility": "compatible en líneas VTY de IOS 15.x; protocolos permitidos dependen de imagen y plataforma",
+      "documentedSyntax": [
+        "line vty <first-line> [<last-line>]",
+        "transport input {all | none | ssh | telnet | ...}",
+        "no transport input"
+      ],
+      "commandMode": "line (config-line#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/terminal/command/reference/tr-book/tr-t1.html",
+          "documentTitle": "Cisco IOS Terminal Services Command Reference",
+          "sectionOrCommand": "transport input",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "mgmt.http_https_services",
+      "domain": "managementAccess",
+      "featureName": "Habilitación o deshabilitación de servidor HTTP/HTTPS",
+      "introducedIn": "transversal en IOS 15.x",
+      "documentedVersionScope": "Cisco IOS 15M&T",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x (15M&T)",
+      "hardwareFamily": "routers y switches IOS 15.x",
+      "releaseConstraints": [
+        "El estado predeterminado de 'ip http server' varía según la plataforma e imagen 15.x."
+      ],
+      "cryptoPackageRequirements": [
+        "'ip http server' no requiere paquete criptográfico.",
+        "'ip http secure-server' requiere imagen con paquete SSL/TLS (-k9) y certificado/PKI trustpoint."
+      ],
+      "compatibility": "HTTP en imagen base; HTTPS condicionado a paquete -k9 y PKI",
+      "documentedSyntax": [
+        "ip http server",
+        "no ip http server",
+        "ip http secure-server",
+        "no ip http secure-server"
+      ],
+      "commandMode": "global (config#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp/command/iap-cr-book/iap-cr-i1.html",
+          "documentTitle": "Cisco IOS IP Application Services Command Reference",
+          "sectionOrCommand": "ip http server / ip http secure-server",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "auth.username_algorithm_type",
+      "domain": "localAuthAndAaa",
+      "featureName": "Cuentas locales username con algorithm-type (scrypt / sha256 / md5)",
+      "introducedIn": "15.3(3)M",
+      "documentedVersionScope": "Cisco IOS >= 15.3(3)M (integrado en 15.5(1)S+)",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.3(3)M y posteriores dentro de 15.x",
+      "hardwareFamily": "plataformas IOS con release >= 15.3(3)M",
+      "releaseConstraints": [
+        "Introducido en Cisco IOS Release 15.3(3)M; NO generalizar a releases 15.0, 15.1, 15.2 o 15.3(0)-15.3(2).",
+        "Tipo 8 (sha256: PBKDF2-HMAC-SHA-256, salt 80-bit, 20.000 iteraciones) y Tipo 9 (scrypt) no son reversibles; un downgrade a una release previa puede impedir autenticar esas cuentas.",
+        "La URL directa exacta del Command Reference específico de 'username' requiere verificación adicional (no se confirmó ancla exacta en página de comando)."
+      ],
+      "cryptoPackageRequirements": [
+        "Sin paquete -k9 adicional reportado fuera del requisito de release >= 15.3(3)M.",
+        "Generación bloqueada si la contraseña en IR está redactada o es unknown."
+      ],
+      "compatibility": "restringido a >= 15.3(3)M dentro de 15.x",
+      "documentedSyntax": [
+        "username <username> [privilege <0-15>] algorithm-type {md5 | scrypt | sha256} secret <password>"
+      ],
+      "commandMode": "global (config#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": null,
+          "documentTitle": "Cisco IOS Security Command Reference / Configuration Guide (username algorithm-type; enlace directo exacto del comando pendiente de verificación sin ambigüedad)",
+          "sectionOrCommand": "username algorithm-type",
+          "applicableVersion": "Cisco IOS >= 15.3(3)M",
+          "sourceVerification": "pending-direct-url-confirmation"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "auth.enable_algorithm_type",
+      "domain": "localAuthAndAaa",
+      "featureName": "Secreto privilegiado enable con algorithm-type (scrypt / sha256 / md5)",
+      "introducedIn": "15.3(3)M3",
+      "documentedVersionScope": "Cisco IOS >= 15.3(3)M3 (integrado en 15.5(1)S+)",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.3(3)M3 y posteriores dentro de 15.x",
+      "hardwareFamily": "plataformas IOS con release >= 15.3(3)M3",
+      "releaseConstraints": [
+        "Introducido específicamente en Cisco IOS Release 15.3(3)M3 (posterior a 15.3(3)M); NO asumir soporte en 15.3(3)M base ni anteriores.",
+        "Tipo 8 (sha256) y Tipo 9 (scrypt) no son reversibles; un downgrade a IOS previo puede provocar bloqueo de acceso enable."
+      ],
+      "cryptoPackageRequirements": [
+        "Sin paquete -k9 adicional reportado fuera del requisito de release >= 15.3(3)M3.",
+        "Generación bloqueada si el secreto en IR está redactado o es unknown."
+      ],
+      "compatibility": "restringido a >= 15.3(3)M3 dentro de 15.x",
+      "documentedSyntax": [
+        "enable algorithm-type {md5 | scrypt | sha256} secret <password>",
+        "no enable algorithm-type {md5 | scrypt | sha256}"
+      ],
+      "commandMode": "global (config#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/cmd/sec-cr-book/sec-cr-e1.html",
+          "documentTitle": "Cisco IOS Security Command Reference (Commands E)",
+          "sectionOrCommand": "enable algorithm-type",
+          "applicableVersion": "Cisco IOS >= 15.3(3)M3",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "auth.service_password_encryption",
+      "domain": "localAuthAndAaa",
+      "featureName": "Ofuscación global Tipo 7 de contraseñas en claro",
+      "introducedIn": "heredado y transversal en IOS 15.x",
+      "documentedVersionScope": "Cisco IOS 15M&T",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x",
+      "hardwareFamily": "routers y switches IOS 15.x",
+      "releaseConstraints": [
+        "Solo aplica a contraseñas Tipo 0; no sustituye hash Tipo 5/8/9 en 'secret'."
+      ],
+      "cryptoPackageRequirements": [
+        "Ninguna (ofuscación Vigenère Tipo 7 reversible, no cifrado criptográfico fuerte)."
+      ],
+      "compatibility": "soportado en IOS 15.x",
+      "documentedSyntax": [
+        "service password-encryption",
+        "no service password-encryption"
+      ],
+      "commandMode": "global (config#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/s1/sec-s1-cr-book/sec-s1-cr-s3.html",
+          "documentTitle": "Cisco IOS Security Command Reference: Commands S to Z",
+          "sectionOrCommand": "service password-encryption",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "auth.aaa_new_model",
+      "domain": "localAuthAndAaa",
+      "featureName": "Habilitación global del marco AAA",
+      "introducedIn": "heredado y transversal en IOS 15.x",
+      "documentedVersionScope": "Cisco IOS 15M&T",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x (15M&T)",
+      "hardwareFamily": "routers y switches IOS 15.x",
+      "releaseConstraints": [
+        "Habilitar 'aaa new-model' altera inmediatamente la autenticación por defecto en todas las líneas; exige listas de métodos válidas para evitar bloqueo."
+      ],
+      "cryptoPackageRequirements": [
+        "Base para AAA local/RADIUS/TACACS+; extensiones cifradas (ej. radsec/TLS) dependen de imagen y release."
+      ],
+      "compatibility": "compatible en IOS 15.x",
+      "documentedSyntax": [
+        "aaa new-model",
+        "no aaa new-model"
+      ],
+      "commandMode": "global (config#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book.html",
+          "documentTitle": "Cisco IOS Security Configuration Guide: Securing User Services (15M&T)",
+          "sectionOrCommand": "aaa new-model",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "logging.timestamps_buffered_and_remote",
+      "domain": "loggingAndNtp",
+      "featureName": "Marcas de tiempo, buffer local y syslog remoto",
+      "introducedIn": "transversal en IOS 15.x",
+      "documentedVersionScope": "Cisco IOS 15M&T",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x (15M&T)",
+      "hardwareFamily": "routers y switches IOS 15.x",
+      "releaseConstraints": [
+        "El tamaño máximo de 'logging buffered' depende de la RAM de la plataforma.",
+        "El parámetro 'vrf' en 'logging host' depende del soporte de VRF en la plataforma y release."
+      ],
+      "cryptoPackageRequirements": [
+        "Syslog UDP/TCP estándar no requiere paquete -k9."
+      ],
+      "compatibility": "compatible en IOS 15.x",
+      "documentedSyntax": [
+        "service timestamps log datetime msec localtime [show-timezone]",
+        "service timestamps debug datetime msec localtime [show-timezone]",
+        "logging buffered [<size>] [<severity>]",
+        "logging host {ip-address | ipv6-address | hostname} [facility <facility>] [port <port>] [severity <level>] [vrf <vrf-name>]",
+        "no logging host {ip-address | ipv6-address | hostname}"
+      ],
+      "commandMode": "global (config#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/systemmgmt/configuration/15-mt/sysm-15-mt-book.html",
+          "documentTitle": "Cisco IOS Basic System Management Configuration Guide (15M&T)",
+          "sectionOrCommand": "logging host / logging buffered / service timestamps",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "time.ntp_client",
+      "domain": "loggingAndNtp",
+      "featureName": "Configuración de servidor NTP cliente",
+      "introducedIn": "transversal en IOS 15.x",
+      "documentedVersionScope": "Cisco IOS 15M&T",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x (15M&T)",
+      "hardwareFamily": "routers y switches IOS 15.x",
+      "releaseConstraints": [
+        "El uso de hostname en 'ntp server' requiere resolución DNS operativa.",
+        "El parámetro 'key' exige configuración previa de claves de autenticación NTP."
+      ],
+      "cryptoPackageRequirements": [
+        "NTP básico no requiere paquete -k9."
+      ],
+      "compatibility": "compatible en IOS 15.x",
+      "documentedSyntax": [
+        "ntp server {ip-address | hostname} [version <number>] [key <key-id>] [source <interface>] [prefer]",
+        "no ntp server {ip-address | hostname}"
+      ],
+      "commandMode": "global (config#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/systemmgmt/command/syc-cr-book/syc-cr-nt1.html",
+          "documentTitle": "Cisco IOS Basic System Management Command Reference (N through T Commands)",
+          "sectionOrCommand": "ntp server",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "snmp.communities_and_v3_users",
+      "domain": "snmp",
+      "featureName": "Comunidades SNMPv1/v2c y usuarios SNMPv3",
+      "introducedIn": "transversal en IOS 15.x",
+      "documentedVersionScope": "Cisco IOS 15M&T",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x (15M&T)",
+      "hardwareFamily": "routers y switches IOS 15.x",
+      "releaseConstraints": [
+        "Al combinar ACL IPv4 e IPv6 en 'snmp-server community', 'ipv6 <nacl>' debe preceder a la ACL IPv4.",
+        "'snmp-server user' requiere que '<group-name>' exista previamente en 'snmp-server group'.",
+        "Generación bloqueada si la comunidad o contraseñas están redactadas o son unknown."
+      ],
+      "cryptoPackageRequirements": [
+        "SNMPv1/v2c y SNMPv3 sin privacidad no requieren -k9.",
+        "SNMPv3 con privacidad cifrada (DES/3DES/AES-128/192/256) requiere paquete criptográfico (-k9)."
+      ],
+      "compatibility": "compatible en IOS 15.x; privacidad SNMPv3 condicionada a imagen -k9",
+      "documentedSyntax": [
+        "snmp-server community <string> [view <view-name>] [ro | rw] [ipv6 <nacl>] [<acl-number> | <acl-name>]",
+        "snmp-server user <user-name> <group-name> v3 [encrypted] [auth {md5 | sha} <auth-password>] [priv {des | 3des | aes {128 | 192 | 256}} <priv-password>] [access <acl>]"
+      ],
+      "commandMode": "global (config#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/sner-cr-book/sner-s1.html#wp2553942044",
+          "documentTitle": "Cisco IOS SNMP Support Command Reference",
+          "sectionOrCommand": "snmp-server community",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        },
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/command/sner-cr-book/sner-s2.html#wp3567675306",
+          "documentTitle": "Cisco IOS SNMP Support Command Reference",
+          "sectionOrCommand": "snmp-server user",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    },
+    {
+      "capabilityId": "interfaces.l2_switchport_mode",
+      "domain": "interfacesAndSegmentation",
+      "featureName": "Modo Layer 2 de puerto switchport",
+      "introducedIn": "unknown (sin referencia directa verificada para IOS 15.x)",
+      "documentedVersionScope": "pendiente de fuente oficial específica de Cisco IOS 15.x",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x (solo plataformas físicas L2/switchport)",
+      "hardwareFamily": "únicamente switches Catalyst / módulos switchport (NO interfaces L3 nativas)",
+      "releaseConstraints": [
+        "No asumir disponibilidad en todos los equipos IOS 15.x.",
+        "La búsqueda devolvió únicamente documentación de Catalyst 9300 IOS-XE 17.9, no extrapolable a IOS 15.x."
+      ],
+      "cryptoPackageRequirements": [
+        "Ninguna."
+      ],
+      "compatibility": "dependiente de hardware L2; no verificada documentalmente para IOS 15.x",
+      "documentedSyntax": [
+        "interface <if-name>",
+        "switchport mode {access | trunk}"
+      ],
+      "commandMode": "interface (config-if#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": null,
+          "documentTitle": "Referencia directa de Catalyst IOS 15.x no verificada (no se cita documento IOS-XE 17.9 como evidencia 15.x)",
+          "sectionOrCommand": "switchport mode",
+          "applicableVersion": "Cisco IOS 15.x (pendiente)",
+          "sourceVerification": "unverified-for-target-version"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "desconocido"
+    },
+    {
+      "capabilityId": "filtering.ip_access_list_standard",
+      "domain": "l3Filtering",
+      "featureName": "Listas de control de acceso IP estándar nombradas",
+      "introducedIn": "transversal en IOS 15.x",
+      "documentedVersionScope": "Cisco IOS 15M&T",
+      "validatedVersion": null,
+      "osVersionConstraint": "15.x (15M&T)",
+      "hardwareFamily": "routers y switches IOS 15.x",
+      "releaseConstraints": [
+        "Utiliza máscaras wildcard (no prefijos CIDR directos) y evaluación secuencial."
+      ],
+      "cryptoPackageRequirements": [
+        "Ninguna."
+      ],
+      "compatibility": "compatible en IOS 15.x",
+      "documentedSyntax": [
+        "ip access-list standard <acl-name-or-number>",
+        "permit {<ip> <wildcard> | host <ip> | any}",
+        "deny {<ip> <wildcard> | host <ip> | any} [log]"
+      ],
+      "commandMode": "global -> std-nacl (config-std-nacl#)",
+      "docReferences": [
+        {
+          "publisher": "Cisco Systems",
+          "officialUrl": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipman/command/ipman-cr-book/ip1.html#wp2997184718",
+          "documentTitle": "Cisco IOS IP Addressing Services Command Reference",
+          "sectionOrCommand": "ip access-list",
+          "applicableVersion": "Cisco IOS 15M&T",
+          "sourceVerification": "direct-url-observed-in-search"
+        }
+      ],
+      "testFixtureIds": [],
+      "verificationStatus": "provisional"
+    }
+  ]
+}
